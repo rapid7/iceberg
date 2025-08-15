@@ -1,0 +1,2 @@
+# These owners will be the default owners for everything in the repo. We want this on our 1.6.x fork branch.
+*    @rapid7/data-transport
