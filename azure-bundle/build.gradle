@@ -23,18 +23,30 @@ project(":iceberg-azure-bundle") {
 
   tasks.jar.dependsOn tasks.shadowJar
 
+  configurations.all {
+    resolutionStrategy.eachDependency { details ->
+      if (details.requested.group == 'io.netty' && !details.requested.name.startsWith('netty-tcnative')) {
+        details.useVersion '4.1.138.Final'
+      }
+      if (details.requested.group.startsWith('com.fasterxml.jackson')) {
+        details.useVersion '2.18.11'
+      }
+    }
+  }
+
   dependencies {
     implementation platform(libs.azuresdk.bom)
     implementation "com.azure:azure-storage-file-datalake"
     implementation "com.azure:azure-identity"
-    implementation 'io.netty:netty-common:4.1.118.Final'
-    implementation 'io.netty:netty-handler:4.1.118.Final'
+    implementation 'io.netty:netty-common:4.1.138.Final'
+    implementation 'io.netty:netty-handler:4.1.138.Final'
     implementation 'net.minidev:json-smart:2.5.2'
-    implementation 'com.fasterxml.jackson.core:jackson-core:2.15.0'
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.18.11'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.18.11'
     implementation 'com.nimbusds:nimbus-jose-jwt:10.0.2'
-      implementation 'io.netty:netty-codec:4.1.125.Final'
-      implementation 'io.netty:netty-codec-http:4.1.125.Final'
-      implementation 'io.netty:netty-codec-http2:4.1.124.Final'
+    implementation 'io.netty:netty-codec:4.1.138.Final'
+    implementation 'io.netty:netty-codec-http:4.1.138.Final'
+    implementation 'io.netty:netty-codec-http2:4.1.138.Final'
   }
 
   shadowJar {
